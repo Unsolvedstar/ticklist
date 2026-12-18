@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your lists · Ticklist</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body class="app" data-view="lists">
+    <header class="topbar">
+      <a class="brand" href="/" data-link>Ticklist</a>
+      <span id="greeting"></span>
+      <button id="sign-out" type="button">Sign out</button>
+    </header>
+    <p id="banner" class="form-error" role="alert"></p>
+    <p id="announcer" class="visually-hidden" role="status"></p>
+
+    <div class="columns">
+      <nav class="card coral lists" aria-labelledby="lists-heading">
+        <div class="card-top">
+          <h1 id="lists-heading">Your lists</h1>
+        </div>
+        <div class="card-body">
+          <ul id="lists"></ul>
+          <form id="new-list" novalidate>
+            <div class="add">
+              <div class="field">
+                <input id="new-list-name" name="name" placeholder=" " maxlength="100" autocomplete="off" aria-describedby="new-list-name-error">
+                <label for="new-list-name">New list</label>
+                <p class="field-error" id="new-list-name-error"></p>
+              </div>
+              <button class="round" type="submit" aria-label="Create list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+            <p class="form-error" role="alert"></p>
+          </form>
+        </div>
+      </nav>
+
+      <main class="card paper">
+        <section id="no-list" aria-labelledby="no-list-heading" hidden>
+          <div class="card-top blobs">
+            <h2 id="no-list-heading"></h2>
+          </div>
+          <div class="card-body">
+            <p id="no-list-text"></p>
+          </div>
+        </section>
+
+        <section id="list" aria-labelledby="list-name" hidden>
+          <div class="card-top blobs">
+            <a class="back" href="/" data-link>Your lists</a>
+            <div id="list-header">
+              <h2 id="list-name" tabindex="-1"></h2>
+              <div class="list-actions">
+                <button id="rename-list" type="button">Rename</button>
+                <button id="delete-list" type="button">Delete list</button>
+              </div>
+            </div>
+            <form id="rename-form" novalidate hidden>
+              <div class="field">
+                <input id="rename-name" name="name" placeholder=" " maxlength="100" autocomplete="off" aria-describedby="rename-name-error">
+                <label for="rename-name">List name</label>
+                <p class="field-error" id="rename-name-error"></p>
+              </div>
+              <p class="form-error" role="alert"></p>
+              <div class="list-actions">
+                <button type="submit">Save</button>
+                <button type="button" data-cancel>Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-body">
+            <form id="new-item" novalidate>
+              <div class="add">
+                <div class="field">
+                  <input id="new-item-text" name="text" placeholder=" " maxlength="500" autocomplete="off" aria-describedby="new-item-text-error">
+                  <label for="new-item-text">Add an item</label>
+                  <p class="field-error" id="new-item-text-error"></p>
+                </div>
+                <button class="round" type="submit" aria-label="Add item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                </button>
+              </div>
+              <p class="form-error" role="alert"></p>
+            </form>
+
+            <div id="filters" class="filters" role="group" aria-label="Show">
+              <button type="button" data-filter="all">All</button>
+              <button type="button" data-filter="open">Open</button>
+              <button type="button" data-filter="done">Done</button>
+              <button id="clear-done" type="button">Clear done</button>
+            </div>
+            <ul id="items"></ul>
+            <p id="no-items" class="empty" hidden></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="confirm-delete" class="paper" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-text"></p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>Keep list</button>
+          <button class="solid danger" value="delete">Delete list</button>
+        </div>
+      </form>
+    </dialog>
+    <noscript><p class="form-error">Ticklist needs JavaScript. Turn it on in your browser, then reload this page.</p></noscript>
+  </body>
+</html>

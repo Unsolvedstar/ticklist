@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account · Ticklist</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script type="module" src="/assets/auth.js"></script>
+  </head>
+  <body class="auth">
+    <main class="card coral">
+      <div class="card-top sign-up-shapes">
+        <a class="back" href="/login">Sign in</a>
+        <h1>Create<br>Account</h1>
+      </div>
+      <div class="card-body">
+        <form id="auth-form" method="post" action="/api/signup" novalidate>
+          <p class="form-error" role="alert"></p>
+          <div class="field">
+            <input id="name" name="name" placeholder=" " autocomplete="name" maxlength="60" required aria-describedby="name-error">
+            <label for="name">Name</label>
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <input id="email" name="email" type="email" placeholder=" " autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="email-error">
+            <label for="email">Email</label>
+            <p class="field-error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <input id="password" name="password" type="password" placeholder=" " autocomplete="new-password" required aria-describedby="password-hint password-error">
+            <label for="password">Password</label>
+            <p class="hint" id="password-hint">At least 8 characters</p>
+            <p class="field-error" id="password-error"></p>
+          </div>
+          <button class="go" type="submit">
+            Sign up
+            <svg class="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+          </button>
+        </form>
+        <p>Have an account? <a href="/login">Sign in</a></p>
+        <noscript><p class="form-error">Ticklist needs JavaScript. Turn it on in your browser, then reload this page.</p></noscript>
+      </div>
+    </main>
+  </body>
+</html>
