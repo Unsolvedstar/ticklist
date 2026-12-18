@@ -2,6 +2,8 @@
 
 A to-do list web app with user accounts, built by Wonders Tech Crew for the ATF AI Challenge team warmup.
 
+**Use it at https://ticklist-azure.vercel.app**
+
 ## What it does
 
 - Sign up with a name, email and password, then sign in and out. You stay signed in for 30 days, or until you sign out.
