@@ -126,8 +126,12 @@ function itemRow(item) {
     "li",
     { className: item.done ? "item done" : "item" },
     element("label", {}, checkbox, element("span", { textContent: item.text })),
-    button("Edit", `Edit ${item.text}`, () => startEditing(item)),
-    button("Delete", `Delete ${item.text}`, () => deleteItem(item), "danger"),
+    element(
+      "div",
+      { className: "item-actions" },
+      button("Edit", `Edit ${item.text}`, () => startEditing(item)),
+      button("Delete", `Delete ${item.text}`, () => deleteItem(item), "danger"),
+    ),
   );
   row.dataset.id = item.id;
   return row;

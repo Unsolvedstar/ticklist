@@ -11,8 +11,9 @@ A to-do list web app with user accounts, built by Wonders Tech Crew for the ATF 
 - Add, edit, tick off, untick and delete items. Done items are struck through and move to the bottom.
 - See how many items are open on each list.
 - Use the same lists from any browser or device, on a phone or a computer.
+- Switch between light and dark mode. It starts with your device's setting and remembers your choice in that browser.
 
-From the optional goals, it also has All, Open and Done filters, a button that clears done items, keyboard and screen-reader support, and automated tests.
+From the optional goals, it also has All, Open and Done filters, a button that clears done items, dark mode, keyboard and screen-reader support, and automated tests.
 
 ## Run it on your computer
 

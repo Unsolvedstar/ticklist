@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign in · Ticklist</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <script src="/assets/theme.js"></script>
     <link rel="stylesheet" href="/assets/styles.css">
     <script type="module" src="/assets/auth.js"></script>
   </head>
@@ -12,6 +13,10 @@
     <main class="card paper">
       <div class="card-top sign-in-shapes">
         <p class="brand">Ticklist</p>
+        <button id="dark-mode" type="button" title="Dark mode" aria-pressed="false">
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1"/></svg>
+        </button>
         <h1>Welcome<br>Back</h1>
       </div>
       <div class="card-body">

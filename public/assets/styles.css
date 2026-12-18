@@ -14,12 +14,16 @@
 }
 
 /* Colours. Each kind of surface sets its own text, line, error and focus colours, so they stay readable on it.
-   The shapes in shapes/ repeat the plum, coral and mustard. */
+   The shapes in shapes/ repeat the plum, coral and mustard, which are the same in light and dark mode. */
 
 :root {
   --plum: #854a7c;
-  --plum-dark: #6c3864;
   --mustard: #e4da7c;
+  --on-bright: #33202f; /* Text on coral or mustard */
+  --button: var(--plum);
+  --button-hover: #6c3864;
+  --tick-line: var(--plum);
+  --page: linear-gradient(100deg, #ddd5d0, #f3b7bb);
 }
 
 body,
@@ -30,16 +34,51 @@ body,
   --line: #e6dde3;
   --control: #8d7a89;
   --danger: #b3261e;
+  --danger-button: #b3261e;
   --focus: var(--plum);
 }
 
 .coral {
   --surface: #ffb4b4;
+  --surface-end: #ff9499;
+  --hover: rgb(255 255 255 / 30%);
+  --selected: rgb(255 255 255 / 60%);
   --muted: var(--ink);
   --line: #e58d93;
   --control: #7a3f57;
   --danger: #6b0f1a;
   --focus: var(--ink);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --button: #9a5a90;
+  --button-hover: var(--plum);
+  --tick-line: #c792bd;
+  --page: linear-gradient(100deg, #191217, #3b2331);
+}
+
+[data-theme="dark"] body,
+[data-theme="dark"] .paper {
+  --surface: #2a1d28;
+  --ink: #f6edf3;
+  --muted: #cbb8c6;
+  --line: #4a3846;
+  --control: #a892a3;
+  --danger: #ffa598;
+  --focus: #e0aed6;
+}
+
+[data-theme="dark"] .coral {
+  --surface: #57303f;
+  --surface-end: #6d3547;
+  --hover: rgb(255 255 255 / 8%);
+  --selected: rgb(255 255 255 / 16%);
+  --muted: var(--ink);
+  --line: #835065;
+  --control: #d3a3b3;
+  --danger: #ffc0b6;
+  --focus: #fff;
 }
 
 .card-top {
@@ -68,7 +107,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background: linear-gradient(100deg, #ddd5d0, #f3b7bb) fixed;
+  background: var(--page) fixed;
   color: var(--ink);
   font: 1.125rem/1.45 Jost, "Century Gothic", system-ui, sans-serif;
 }
@@ -132,11 +171,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 button:disabled {
   opacity: 0.6;
   cursor: default;
@@ -149,12 +183,12 @@ button.danger {
 button.solid {
   padding: 0 1.2rem;
   border-radius: 2rem;
-  background: var(--plum);
+  background: var(--button);
   color: #fff;
 }
 
 button.solid.danger {
-  background: var(--danger);
+  background: var(--danger-button);
 }
 
 button.solid:focus-visible {
@@ -168,7 +202,7 @@ button.solid:focus-visible {
   height: 3.25rem;
   padding: 0.9rem;
   border-radius: 50%;
-  background: var(--plum);
+  background: var(--button);
   color: #fff;
   fill: none;
   stroke: currentcolor;
@@ -201,10 +235,42 @@ button.round svg {
   padding: 1.15rem;
 }
 
-.go:hover .round,
-button.round:hover,
-button.solid:not(.danger):hover {
-  background: var(--plum-dark);
+/* Only for a mouse: on a touch screen, hover styles stay on after a tap. */
+@media (hover: hover) {
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .go:hover .round,
+  button.round:hover,
+  button.solid:not(.danger):hover {
+    background: var(--button-hover);
+  }
+
+  #lists a:not([aria-current]):hover {
+    background: var(--hover);
+  }
+}
+
+#dark-mode {
+  flex: none;
+  width: 2.75rem;
+  padding: 0.65rem;
+}
+
+#dark-mode svg {
+  display: block;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="light"] #dark-mode .sun,
+[data-theme="dark"] #dark-mode .moon {
+  display: none;
 }
 
 /* Fields: a line to write on. The label sits on the line, and moves up when there is something to read there. */
@@ -302,10 +368,14 @@ input:autofill {
 }
 
 .coral {
-  background-image: url("shapes/corner.svg"), linear-gradient(var(--surface) 9rem, #ff9499);
+  background-image: url("shapes/corner.svg"), linear-gradient(var(--surface) 9rem, var(--surface-end));
   background-position: right bottom, 0 0;
   background-repeat: no-repeat;
   background-size: 11rem 11rem, 100% 100%;
+}
+
+[data-theme="dark"] .coral {
+  background-image: url("shapes/corner-dark.svg"), linear-gradient(var(--surface) 9rem, var(--surface-end));
 }
 
 .card-top {
@@ -349,10 +419,17 @@ input:autofill {
 }
 
 .auth .card-top {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1rem 2rem;
   background-size: 100% 100%;
+}
+
+.auth #dark-mode {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
 }
 
 .auth h1 {
@@ -371,7 +448,7 @@ input:autofill {
 }
 
 .sign-in-shapes .brand {
-  color: #33202f; /* It sits on the coral corner. */
+  color: var(--on-bright);
   line-height: 2.75rem;
 }
 
@@ -440,17 +517,12 @@ input:autofill {
   bottom: -1px;
   left: 0;
   height: 3rem;
-  background: var(--body-colour);
+  background: var(--surface);
   content: "";
   mask: url("shapes/wave.svg") center / 100% 100%;
 }
 
-.app .paper {
-  --body-colour: #fdfcfa;
-}
-
 .app .coral {
-  --body-colour: #ffb4b4;
   background-size: 8rem 7rem, 100% 100%;
 }
 
@@ -473,18 +545,14 @@ input:autofill {
   display: flex;
   align-items: baseline;
   gap: 0.75rem;
-  padding: 0.55rem 0.75rem;
+  padding: 0.65rem 0.75rem;
   border-radius: 0.6rem;
   font-weight: 400;
   text-decoration: none;
 }
 
-#lists a:hover {
-  background: rgb(255 255 255 / 30%);
-}
-
 #lists a[aria-current] {
-  background: rgb(255 255 255 / 60%);
+  background: var(--selected);
   font-weight: 600;
 }
 
@@ -517,7 +585,9 @@ input:autofill {
 }
 
 .list-actions button {
+  min-width: 2.75rem;
   padding: 0;
+  text-align: left;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -540,6 +610,7 @@ input:autofill {
 
 .filters [aria-pressed="true"] {
   background: var(--mustard);
+  color: var(--on-bright);
 }
 
 #clear-done {
@@ -574,8 +645,10 @@ input:autofill {
   text-decoration: line-through;
 }
 
-.item > button:last-child {
-  margin-right: -0.6rem;
+.item-actions {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 -0.6rem 0 auto;
 }
 
 .item form {
@@ -595,7 +668,7 @@ input[type="checkbox"] {
   width: 1.6rem;
   height: 1.6rem;
   margin: 0;
-  border: 2px solid var(--plum);
+  border: 2px solid var(--tick-line);
   border-radius: 50%;
   appearance: none;
   cursor: pointer;
@@ -660,7 +733,8 @@ dialog h2 {
   }
 
   .topbar {
-    padding: 0.4rem 1.5rem;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem 0.4rem 1.5rem;
   }
 
   .columns {
@@ -706,11 +780,42 @@ dialog h2 {
     font-size: 1.7rem;
   }
 
-  .item > button {
-    padding: 0 0.4rem;
+  /* A short item shares its line with Edit and Delete. A long one takes the whole width, and they go below it. */
+  .item {
+    flex-wrap: wrap;
   }
 
-  .item > button:last-child {
+  .item label {
+    flex: 1 1 auto;
+  }
+
+}
+
+/* The very narrowest phones have no room for the greeting, and need the buttons closer together. */
+@media (max-width: 21.99rem) {
+  #greeting {
+    visibility: hidden;
+  }
+
+  .filters {
+    margin-right: -0.5rem;
+    margin-left: -0.5rem;
+  }
+
+  .filters button {
+    min-width: 2.75rem;
+    padding: 0 0.5rem;
+  }
+
+  .item label {
+    gap: 0.6rem;
+  }
+
+  .item-actions {
     margin-right: -0.4rem;
+  }
+
+  .item-actions button {
+    padding: 0 0.4rem;
   }
 }
